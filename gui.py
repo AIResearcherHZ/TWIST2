@@ -747,7 +747,7 @@ class TeleopControlCenter:
         def run_kill_port():
             try:
                 ssh_cmd = ["ssh", "-o", "StrictHostKeyChecking=no", "-o", "LogLevel=ERROR", 
-                          "-t", "g1", "echo '123' | sudo -S bash ~/g1-onboard/kill_port.sh"]
+                          "-t", "g1", "sudo bash ~/g1-onboard/kill_port.sh"]
                 
                 result = subprocess.run(ssh_cmd, capture_output=True, text=True, timeout=30)
                 
@@ -793,8 +793,8 @@ class TeleopControlCenter:
         if True:
             def disable_firewall():
                 try:
-                    # Use echo to pipe password to sudo
-                    cmd = 'echo "Zyj20011113*" | sudo -S ufw disable'
+                    # ideally have sudo perms, manually run this if not
+                    cmd = 'sudo ufw disable'
                     result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30)
                     
                     # Update UI in main thread
